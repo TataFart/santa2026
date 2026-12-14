@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Участие</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="wrap"><header class="topbar"><span class="logo">🎅 Тайный Бодхи-Санта</span></header>
+<main class="card">
+  <h1>Игра «<%= game.title %>»</h1>
+  <p class="muted">Оставь пожелание к подарку.</p>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" class="form">
+    <label>Как тебя зовут<input name="name" required maxlength="80"></label>
+    <label>Email<input type="email" name="email" required maxlength="120"></label>
+    <label>Пожелание к подарку<textarea name="wish" rows="5" required maxlength="1000"></textarea></label>
+    <button class="btn primary" type="submit">Участвовать 🎁</button>
+  </form>
+</main><footer class="footer">Сделано с любовью</footer></div></body></html>

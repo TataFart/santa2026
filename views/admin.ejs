@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админка — <%= game.title %></title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="wrap wide">
+<header class="topbar">
+  <span class="logo">🎅 Админка · <%= game.title %></span>
+  <form method="post" action="/admin/logout"><button class="btn ghost" type="submit">Выйти</button></form>
+</header>
+<main class="card">
+  <% if (message) { %><div class="alert ok"><%= message %></div><% } %>
+  <div class="row">
+    <div>
+      <h2>Участники (<%= participants.length %>)</h2>
+      <p class="muted">Ссылка для приглашения:</p>
+      <div class="linkbox"><input readonly value="<%= baseUrl %>/join/<%= game.join_token %>" onclick="this.select()"></div>
+    </div>
+    <div class="actions">
+      <form method="post" action="/admin/draw"><button class="btn primary" type="submit"><%= game.status === 'drawn' ? 'Перераспределить' : 'Жеребьёвка' %> 🎲</button></form>
+      <form method="post" action="/admin/send"><button class="btn" type="submit">Разослать письма ✉️</button></form>
+      <form method="post" action="/admin/reset"><button class="btn ghost" type="submit">Сбросить жеребьёвку</button></form>
+    </div>
+  </div>
+
+  <% if (game.status !== 'drawn') { %><div class="alert">Жеребьёвка ещё не проведена.</div><% } %>
+
+  <h2>Список для встречи (номер → имя)</h2>
+  <table class="table">
+    <thead><tr><th>№</th><th>Имя</th><th>Email</th><th>Пожелание</th></tr></thead>
+    <tbody>
+      <% participants.forEach(p => { %>
+        <tr><td><b><%= p.number %></b></td><td><%= p.name %></td><td><%= p.email %></td><td><%= p.wish %></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h2>Кто кому дарит (по номерам)</h2>
+  <% if (!pairs.length) { %><p class="muted">Пока пусто.</p><% } else { %>
+    <table class="table">
+      <thead><tr><th>Дарит №</th><th>Получает №</th><th>Имя получателя</th><th>Пожелание</th></tr></thead>
+      <tbody>
+        <% pairs.forEach(p => { %>
+          <tr><td><b><%= p.giverNum %></b></td><td><b><%= p.receiverNum %></b></td><td><%= p.receiverName %></td><td><%= p.wish %></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <% if (!hasSmtp) { %><p class="hint">SMTP не настроен — письма в консоль. Заполни <code>.env</code>.</p><% } %>
+</main><footer class="footer">Сделано с любовью</footer></div></body></html>

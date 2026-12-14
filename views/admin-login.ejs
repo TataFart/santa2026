@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход в админку</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="wrap"><header class="topbar"><a href="/" class="logo">🎅 Тайный Бодхи-Санта</a></header>
+<main class="card">
+  <h1>Вход в админку</h1>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" action="/admin/login" class="form">
+    <label>ID игры<input name="gameId" required inputmode="numeric"></label>
+    <label>Пароль<input type="password" name="password" required></label>
+    <button class="btn primary" type="submit">Войти</button>
+  </form>
+</main><footer class="footer">Сделано с любовью</footer></div></body></html>

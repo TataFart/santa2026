@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тайный Бодхи-Санта</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="wrap"><header class="topbar"><span class="logo">🎅 Тайный Бодхи-Санта</span></header>
+<main class="card">
+  <h1>Создать игру</h1>
+  <p class="muted">Придумай название и пароль администратора.</p>
+  <form method="post" action="/create" class="form">
+    <label>Название игры<input name="title" required placeholder="Например: Бодхи-Санта 2026"></label>
+    <label>Пароль администратора<input type="password" name="password" required minlength="4"></label>
+    <button class="btn primary" type="submit">Создать игру 🎁</button>
+  </form>
+  <p class="hint">Уже есть игра? <a href="/admin/login">Войти в админку</a></p>
+</main><footer class="footer">Сделано с любовью</footer></div></body></html>
